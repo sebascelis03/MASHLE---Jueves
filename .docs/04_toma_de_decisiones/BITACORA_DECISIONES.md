@@ -73,3 +73,14 @@ Registro cronológico e incremental de las decisiones arquitectónicas, iteracio
 
 ### 7.1. Certificación de Versión Exportada (`v1.0.0-production`)
 - **Decisión:** Incorporar la subcarpeta `.docs/07_registro_exportacion/` con el archivo `REGISTRO_EXPORTACION_ACTUAL.md` documentando la versión exportada el **26 de noviembre de 2026 (19:13 UTC-5)**, sus artefactos PWA compilados en `dist/`, las URLs de Firebase Hosting (`https://mashle-beta777.web.app`), la base de datos Cloud Firestore y el inventario completo de las Fases 1 a 4.
+
+---
+
+## 🕒 Hito 8: Estructuración de 5 Tablas Normalizadas en Firestore y Capa de Endpoints CRUD (`apiEndpoints.js`) (2026-11-26)
+
+### 8.1. Creación de las 5 Tablas Relacionales/Colecciones y `apiEndpoints.js`
+- **Contexto:** Se requería contar con las tablas de base de datos claramente organizadas por separado en Firestore y una capa formal de endpoints CRUD para el desarrollo y sustentación de la arquitectura.
+- **Solución:**
+  - Se creó `src/services/apiEndpoints.js` definiendo las **5 tablas normalizadas** (`usuarios`, `grupos`, `materias`, `tareas`, `progreso_estudiantes`), sus rutas lógicas (`API_ROUTES`), sus controladores CRUD individuales y un sincronizador transaccional por lotes (`writeBatch`).
+  - Se creó `firestore.rules` y se vinculó en `firebase.json`.
+  - Se documentó el Modelo Entidad-Relación (MER) y el catálogo de endpoints en `.docs/02_idea_general/ARQUITECTURA_BD_Y_ENDPOINTS.md`.

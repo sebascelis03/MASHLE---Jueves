@@ -77,14 +77,14 @@ export const AuthView = () => {
   };
 
   return (
-    <div className="auth-container" role="main" aria-label="Portal de Acceso Estudiantil">
+    <section className="auth-container" aria-label="Portal de Acceso Estudiantil">
       <div className="auth-card card">
         {/* Cabecera del Portal */}
         <div className="auth-header">
           <div className="auth-logo-badge" aria-hidden="true">
             <GraduationCap size={36} color="#3b82f6" />
           </div>
-          <h1 className="auth-title">Calendario Estudiantil</h1>
+          <h2 className="auth-title">Calendario Estudiantil</h2>
           <p className="auth-subtitle">
             Plataforma inclusiva y accesible para la autogestión y organización entre estudiantes
           </p>
@@ -481,6 +481,6 @@ export const AuthView = () => {
           border-color: var(--border-focus);
         }
       `}</style>
-    </div>
+    </section>
   );
 };

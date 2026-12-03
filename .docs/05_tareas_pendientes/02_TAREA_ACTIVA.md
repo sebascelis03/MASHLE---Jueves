@@ -1,5 +1,5 @@
 # 🎯 Tarea Activa Actual
 
 ## Estado Actual
-- **Plan recién completado:** `PLAN_07_REGISTRO_EXPORTACION.md` (Registro oficial de la versión de exportación actual creado en `.docs/07_registro_exportacion/REGISTRO_EXPORTACION_ACTUAL.md`).
-- **Estado Global del Proyecto:** **Fases 1, 2, 3 y 4 + Registro de Exportación 100% Completados.**
+- **Plan recién completado:** `PLAN_08_TABLAS_BD_Y_ENDPOINTS.md` (5 Tablas normalizadas en Firestore + Capa `src/services/apiEndpoints.js` + `firestore.rules` + Documentación MER en `.docs/02_idea_general/ARQUITECTURA_BD_Y_ENDPOINTS.md`).
+- **Próximo paso:** Compilación (`npm run build`) y despliegue (`firebase deploy`) ejecutados manualmente por el usuario.

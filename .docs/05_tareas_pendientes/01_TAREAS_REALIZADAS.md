@@ -30,3 +30,5 @@ Listado simplificado de los módulos y entregables ya completados en el proyecto
    - Configuración de `firebase.json` y `.firebaserc` para despliegue en Firebase Hosting.
 9. **Plan de Implementación #7 — Registro Oficial de Exportación (`.docs/07_registro_exportacion/`):**
    - Creación de `.docs/07_registro_exportacion/REGISTRO_EXPORTACION_ACTUAL.md` con todos los detalles técnicos, fecha, hora, URLs de Firebase y módulos exportados.
+10. **Plan de Implementación #8 — Estructuración de 5 Tablas en Base de Datos y Capa de Endpoints (`apiEndpoints.js`):**
+    - Creación de `src/services/apiEndpoints.js` con controladores CRUD para las 5 tablas (`usuarios`, `grupos`, `materias`, `tareas`, `progreso_estudiantes`), archivo `firestore.rules` y documentación del Modelo Entidad-Relación en `.docs/02_idea_general/ARQUITECTURA_BD_Y_ENDPOINTS.md`.

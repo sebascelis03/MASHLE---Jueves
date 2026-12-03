@@ -80,7 +80,7 @@
   --status-pending-bg: rgba(245, 158, 11, 0.15);
   --status-pending-border: #f59e0b;
   --status-pending-text: #fef3c7;
-  --status-pending-solid: #d97706;
+  --status-pending-solid: #b45309;
 
   --status-progress-bg: rgba(59, 130, 246, 0.15);
   --status-progress-border: #3b82f6;
@@ -90,7 +90,7 @@
   --status-completed-bg: rgba(16, 185, 129, 0.15);
   --status-completed-border: #10b981;
   --status-completed-text: #d1fae5;
-  --status-completed-solid: #059669;
+  --status-completed-solid: #047857;
 
   /* Estado personal "No realizada" (siempre con icono ✗ + etiqueta) */
   --status-danger-bg: rgba(239, 68, 68, 0.15);
@@ -250,7 +250,7 @@ html[data-colorblind="tritanopia"] {
   --status-completed-bg: rgba(52, 211, 153, 0.18);
   --status-completed-border: #34d399;
   --status-completed-text: #d1fae5;
-  --status-completed-solid: #059669;
+  --status-completed-solid: #047857;
   --status-completed-line: solid;
 
   --status-danger-bg: rgba(192, 38, 211, 0.2);
@@ -272,6 +272,7 @@ html[data-colorblind="tritanopia"] {
 
 /* Acromatopsia / Monocromático: escala de grises de alto contraste.
    Los estados se distinguen por luminosidad + estilo de borde + icono + texto. */
+html[data-colorblind="acromatopsia"],
 html[data-colorblind="achromatopsia"] {
   --a11y-grayscale: 1;
 

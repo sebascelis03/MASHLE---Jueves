@@ -1,5 +1,6 @@
 // Servicio de Almacenamiento Híbrido (Cloud Firestore + Offline-first localStorage)
 import { pushAppStateToCloud, subscribeToCloudAppState } from './firebaseConfig';
+import { apiEndpoints } from './apiEndpoints';
 
 const STORAGE_KEYS = {
   VERSION: 'cal_estudiantil_v2_clean',
@@ -148,7 +149,7 @@ export const storageService = {
     }
   },
 
-  // Sincroniza el estado local actual hacia Cloud Firestore (si no estamos aplicando un snapshot remoto)
+  // Sincroniza el estado local actual hacia Cloud Firestore (tanto el documento de tiempo real como las 5 tablas normalizadas)
   syncToCloud() {
     if (isApplyingRemoteSnapshot) return;
     const payload = {
@@ -159,6 +160,7 @@ export const storageService = {
       userProgress: this.getUserProgress()
     };
     pushAppStateToCloud(payload);
+    apiEndpoints.syncAllTables(payload);
   },
 
   // Inicia la escucha en tiempo real de Cloud Firestore (Modo Híbrido)

@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Tabla de Usuarios Estudiantiles y Administradores
+    match /usuarios/{userId} {
+      allow read, write: if true;
+    }
+
+    // 2. Tabla de Comunidades / Grupos Escolares
+    match /grupos/{groupId} {
+      allow read, write: if true;
+    }
+
+    // 3. Tabla de Materias y Enlaces Directos de WhatsApp
+    match /materias/{subjectId} {
+      allow read, write: if true;
+    }
+
+    // 4. Tabla de Tareas Oficiales del Curso
+    match /tareas/{taskId} {
+      allow read, write: if true;
+    }
+
+    // 5. Tabla de Progreso Individual y Notas Privadas por Estudiante
+    match /progreso_estudiantes/{progressId} {
+      allow read, write: if true;
+    }
+
+    // 6. Canal de Sincronización en Tiempo Real (Snapshot Global)
+    match /mashle_app_state/{docId} {
+      allow read, write: if true;
+    }
+  }
+}

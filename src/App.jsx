@@ -8,6 +8,8 @@ import { LiveAnnouncer } from './components/a11y/LiveAnnouncer';
 import { A11yControls } from './components/a11y/A11yControls';
 import { A11yOnboardingModal } from './components/a11y/A11yOnboardingModal';
 import { ToastHost } from './components/a11y/ToastHost';
+import { AccessibilityStatementModal } from './components/a11y/AccessibilityStatementModal';
+import { MultimediaHelpModal } from './components/a11y/MultimediaHelpModal';
 import { PWAInstallBanner } from './components/common/PWAInstallBanner';
 
 import { AuthView } from './components/auth/AuthView';
@@ -39,6 +41,8 @@ import {
 const MainLayout = () => {
   const [activeTab, setActiveTab] = useState('calendar'); // 'calendar' | 'agenda' | 'subjects' | 'community' | 'admin'
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
+  const [isStatementOpen, setIsStatementOpen] = useState(false);
+  const [isMultimediaOpen, setIsMultimediaOpen] = useState(false);
   const { currentGroup, currentUser, isAdmin, isAuthenticated, logout } = useAuthGroup();
   const { setIsTaskModalOpen, setEditingTask } = useTasks();
   const { announce } = useA11y();
@@ -356,6 +360,24 @@ const MainLayout = () => {
           <p>
             <strong>Calendario Estudiantil PWA</strong> — Diseñado con pilares de <strong>Accesibilidad (WCAG 2.1 AA/AAA)</strong> y <strong>Usabilidad</strong>.
           </p>
+          <div className="footer-actions" style={{ display: 'flex', justifyContent: 'center', gap: '0.65rem', flexWrap: 'wrap', margin: '0.35rem 0' }}>
+            <button
+              type="button"
+              className="btn btn-sm btn-secondary"
+              onClick={() => setIsStatementOpen(true)}
+            >
+              <ShieldCheck size={15} aria-hidden="true" />
+              <span>Declaración de Accesibilidad</span>
+            </button>
+            <button
+              type="button"
+              className="btn btn-sm btn-secondary"
+              onClick={() => setIsMultimediaOpen(true)}
+            >
+              <BookOpen size={15} aria-hidden="true" />
+              <span>Guía Multimedia Accesible</span>
+            </button>
+          </div>
           <div className="footer-tags">
             <span>🔑 Autenticación & Cuentas Mock</span>
             <span>⌨️ Navegación 100% por Teclado</span>
@@ -365,6 +387,15 @@ const MainLayout = () => {
           </div>
         </div>
       </footer>
+
+      <AccessibilityStatementModal
+        isOpen={isStatementOpen}
+        onClose={() => setIsStatementOpen(false)}
+      />
+      <MultimediaHelpModal
+        isOpen={isMultimediaOpen}
+        onClose={() => setIsMultimediaOpen(false)}
+      />
 
       <style>{`
         .app-shell {
