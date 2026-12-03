@@ -1,0 +1,370 @@
+/* ==========================================================================
+   ESTILOS DE BOCETO INICIAL (BAJA FIDELIDAD — SIN TOKENS MODERNOS NI A11Y)
+   Aislado bajo .boceto-root para no afectar la aplicación principal accesible
+   ========================================================================== */
+
+.boceto-root {
+  min-height: 100vh;
+  background-color: #f3f4f6;
+  color: #111827;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+}
+
+.boceto-root *,
+.boceto-root *::before,
+.boceto-root *::after {
+  box-sizing: border-box;
+  box-shadow: none;
+}
+
+/* Cabecera simple */
+.boceto-header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #9ca3af;
+  padding: 12px 20px;
+}
+
+.boceto-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.boceto-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.boceto-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.boceto-user-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: #374151;
+}
+
+/* Barra de pestañas planas */
+.boceto-nav {
+  background-color: #e5e7eb;
+  border-bottom: 1px solid #9ca3af;
+  padding: 0 20px;
+}
+
+.boceto-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.boceto-tab {
+  background-color: #e5e7eb;
+  color: #111827;
+  border: 1px solid transparent;
+  border-bottom: none;
+  padding: 9px 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.boceto-tab:hover {
+  background-color: #d1d5db;
+}
+
+.boceto-tab.active {
+  background-color: #ffffff;
+  border-color: #9ca3af;
+  font-weight: bold;
+}
+
+/* Contenedor principal */
+.boceto-main {
+  max-width: 1120px;
+  width: 100%;
+  margin: 18px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.boceto-box {
+  background-color: #ffffff;
+  border: 1px solid #9ca3af;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.boceto-section-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+  font-weight: bold;
+  border-bottom: 1px solid #d1d5db;
+  padding-bottom: 6px;
+}
+
+/* Botones planos */
+.boceto-btn {
+  background-color: #e5e7eb;
+  color: #111827;
+  border: 1px solid #6b7280;
+  padding: 6px 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.boceto-btn:hover {
+  background-color: #d1d5db;
+}
+
+.boceto-btn-primary {
+  background-color: #374151;
+  color: #ffffff;
+  border: 1px solid #111827;
+}
+
+.boceto-btn-primary:hover {
+  background-color: #1f2937;
+}
+
+.boceto-btn-sm {
+  padding: 3px 8px;
+  font-size: 12px;
+}
+
+/* Formularios básicos */
+.boceto-field {
+  margin-bottom: 12px;
+}
+
+.boceto-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: bold;
+  color: #111827;
+}
+
+.boceto-input,
+.boceto-select,
+.boceto-textarea {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #6b7280;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+}
+
+/* Login centrado */
+.boceto-login-wrap {
+  max-width: 420px;
+  margin: 40px auto;
+}
+
+.boceto-login-tabs {
+  display: flex;
+  border-bottom: 1px solid #9ca3af;
+  margin-bottom: 14px;
+}
+
+.boceto-login-tab {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #9ca3af;
+  border-bottom: none;
+  background-color: #e5e7eb;
+  color: #111827;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.boceto-login-tab.active {
+  background-color: #ffffff;
+  font-weight: bold;
+}
+
+.boceto-alert {
+  border: 1px solid #6b7280;
+  background-color: #f3f4f6;
+  padding: 8px 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+/* Calendario 7 columnas */
+.boceto-cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.boceto-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-top: 1px solid #9ca3af;
+  border-left: 1px solid #9ca3af;
+}
+
+.boceto-cal-head {
+  background-color: #e5e7eb;
+  border-right: 1px solid #9ca3af;
+  border-bottom: 1px solid #9ca3af;
+  padding: 6px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+.boceto-cal-cell {
+  min-height: 82px;
+  background-color: #ffffff;
+  border-right: 1px solid #9ca3af;
+  border-bottom: 1px solid #9ca3af;
+  padding: 5px;
+  vertical-align: top;
+}
+
+.boceto-cal-cell.empty {
+  background-color: #f9fafb;
+}
+
+.boceto-cal-cell.today {
+  background-color: #e5e7eb;
+}
+
+.boceto-cal-day {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.boceto-cal-task-item {
+  font-size: 11px;
+  border: 1px solid #9ca3af;
+  background-color: #f3f4f6;
+  padding: 2px 4px;
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tablero 3 columnas monocromáticas */
+.boceto-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 780px) {
+  .boceto-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.boceto-col {
+  background-color: #f9fafb;
+  border: 1px solid #9ca3af;
+  padding: 10px;
+}
+
+.boceto-col-title {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 1px solid #9ca3af;
+  padding-bottom: 5px;
+}
+
+.boceto-card {
+  background-color: #ffffff;
+  border: 1px solid #9ca3af;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.boceto-card-title {
+  font-weight: bold;
+  font-size: 13px;
+  margin: 0 0 4px;
+}
+
+.boceto-card-meta {
+  font-size: 12px;
+  color: #4b5563;
+  margin: 0 0 8px;
+}
+
+/* Tablas HTML estándar */
+.boceto-table-wrap {
+  overflow-x: auto;
+}
+
+.boceto-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.boceto-table th,
+.boceto-table td {
+  border: 1px solid #9ca3af;
+  padding: 7px 8px;
+  text-align: left;
+}
+
+.boceto-table th {
+  background-color: #e5e7eb;
+  font-weight: bold;
+}
+
+/* Modal plano */
+.boceto-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.boceto-modal {
+  background-color: #ffffff;
+  border: 1px solid #111827;
+  width: 100%;
+  max-width: 460px;
+  padding: 16px;
+}
+
+.boceto-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #9ca3af;
+  padding: 10px 20px;
+  text-align: center;
+  font-size: 12px;
+  color: #4b5563;
+}

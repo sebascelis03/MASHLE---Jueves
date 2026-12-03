@@ -84,3 +84,13 @@ Registro cronológico e incremental de las decisiones arquitectónicas, iteracio
   - Se creó `src/services/apiEndpoints.js` definiendo las **5 tablas normalizadas** (`usuarios`, `grupos`, `materias`, `tareas`, `progreso_estudiantes`), sus rutas lógicas (`API_ROUTES`), sus controladores CRUD individuales y un sincronizador transaccional por lotes (`writeBatch`).
   - Se creó `firestore.rules` y se vinculó en `firebase.json`.
   - Se documentó el Modelo Entidad-Relación (MER) y el catálogo de endpoints en `.docs/02_idea_general/ARQUITECTURA_BD_Y_ENDPOINTS.md`.
+
+---
+
+## 🕒 Hito 9: Rutas Directas de Boceto Inicial en Despliegue Firebase (2026-12-03)
+
+### 9.1. Exposición por URL Exclusiva (`/boceto-login`, `/boceto-calendario`, `/boceto-tabla`)
+- **Contexto:** Se requería mantener disponibles en Firebase Hosting (`https://mashle-beta777.web.app`) las vistas iniciales de baja fidelidad correspondientes al login, calendario y tabla/tablero para la sustentación comparativa *"Antes vs. Después"*, accesibles exclusivamente mediante la ruta URL directa sin agregar botones ni ruido visual en la aplicación principal.
+- **Solución:**
+  - Se crearon `src/components/boceto/boceto.css` y `src/components/boceto/BocetoViews.jsx` (`BocetoLoginView`, `BocetoCalendarView`, `BocetoTablaView`) aislados de los tokens modernos y de la capa A11y.
+  - Se añadió detección de `window.location.pathname` y `popstate` en `src/App.jsx` para las rutas `/boceto-login`, `/boceto-calendario` y `/boceto-tabla`, manteniendo `/` y el resto de rutas intactas con la aplicación final completa.

@@ -16,6 +16,7 @@ Este documento certifica y registra de manera integral el estado, arquitectura, 
 | **Proyecto Firebase ID** | `mashle-beta777` |
 | **URL Principal (Firebase Hosting)** | `https://mashle-beta777.web.app` |
 | **URL Alternativa (Firebase App)** | `https://mashle-beta777.firebaseapp.com` |
+| **Rutas Directas de Boceto (Solo por URL)** | `/boceto-login`, `/boceto-calendario`, `/boceto-tabla` |
 | **Base de Datos en Tiempo Real** | Cloud Firestore (`(default)` — 5 Tablas Normalizadas: `usuarios`, `grupos`, `materias`, `tareas`, `progreso_estudiantes` + Canal Realtime `mashle_app_state/global_state`) |
 | **Capa de Endpoints CRUD** | `src/services/apiEndpoints.js` + Reglas `firestore.rules` |
 | **Respaldo Local / Sin Conexión** | `localStorage` (`cal_estudiantil_v2_clean`) + Service Worker Workbox (`dist/sw.js`) |

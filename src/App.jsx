@@ -23,6 +23,11 @@ import { GroupAdminPanel } from './components/admin/GroupAdminPanel';
 import { TaskFormModal } from './components/tasks/TaskFormModal';
 import { GroupWarningDialog } from './components/community/GroupWarningDialog';
 import { SuccessionModal } from './components/admin/SuccessionModal';
+import {
+  BocetoLoginView,
+  BocetoCalendarView,
+  BocetoTablaView
+} from './components/boceto/BocetoViews';
 
 import { 
   Calendar as CalIcon, 
@@ -549,7 +554,41 @@ const MainLayout = () => {
   );
 };
 
+const normalizePath = (rawPath) => {
+  const cleaned = (rawPath || '/').toLowerCase().replace(/\/+$/, '');
+  return cleaned || '/';
+};
+
 export default function App() {
+  const [pathname, setPathname] = useState(() => normalizePath(window.location.pathname));
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setPathname(normalizePath(window.location.pathname));
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateBoceto = (targetPath) => {
+    const normalized = normalizePath(targetPath);
+    if (window.location.pathname !== normalized) {
+      window.history.pushState({}, '', normalized);
+    }
+    setPathname(normalized);
+  };
+
+  // Rutas directas de Boceto Inicial (accesibles solo por URL, sin capa A11y ni estilos modernos)
+  if (pathname === '/boceto-login') {
+    return <BocetoLoginView onNavigate={navigateBoceto} />;
+  }
+  if (pathname === '/boceto-calendario') {
+    return <BocetoCalendarView onNavigate={navigateBoceto} />;
+  }
+  if (pathname === '/boceto-tabla') {
+    return <BocetoTablaView onNavigate={navigateBoceto} />;
+  }
+
   return (
     <A11yProvider>
       <AuthGroupProvider>
