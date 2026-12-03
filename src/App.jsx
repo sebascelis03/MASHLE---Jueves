@@ -25,8 +25,7 @@ import { GroupWarningDialog } from './components/community/GroupWarningDialog';
 import { SuccessionModal } from './components/admin/SuccessionModal';
 import {
   BocetoLoginView,
-  BocetoCalendarView,
-  BocetoTablaView
+  BocetoView
 } from './components/boceto/BocetoViews';
 
 import { 
@@ -582,20 +581,54 @@ export default function App() {
   if (pathname === '/boceto-login') {
     return <BocetoLoginView onNavigate={navigateBoceto} />;
   }
-  if (pathname === '/boceto-calendario') {
-    return <BocetoCalendarView onNavigate={navigateBoceto} />;
+  if (pathname === '/boceto' || pathname === '/boceto-calendario') {
+    return <BocetoView key={pathname} initialTab="calendario" onNavigate={navigateBoceto} />;
   }
   if (pathname === '/boceto-tabla') {
-    return <BocetoTablaView onNavigate={navigateBoceto} />;
+    return <BocetoView key={pathname} initialTab="tareas" onNavigate={navigateBoceto} />;
   }
 
+  // Ruta principal del aplicativo funcional
+  if (pathname === '/') {
+    return (
+      <A11yProvider>
+        <AuthGroupProvider>
+          <TaskProvider>
+            <MainLayout />
+          </TaskProvider>
+        </AuthGroupProvider>
+      </A11yProvider>
+    );
+  }
+
+  // Cualquier otra ruta inexistente: 404 limpio en lugar de mostrar el aplicativo
   return (
-    <A11yProvider>
-      <AuthGroupProvider>
-        <TaskProvider>
-          <MainLayout />
-        </TaskProvider>
-      </AuthGroupProvider>
-    </A11yProvider>
+    <div
+      style={{
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: '#090d16',
+        color: '#f8fafc',
+        fontFamily: 'system-ui, -apple-system, sans-serif',
+        padding: '2rem',
+        textAlign: 'center'
+      }}
+    >
+      <h1 style={{ fontSize: '3.5rem', margin: '0 0 0.5rem', color: '#38bdf8' }}>404</h1>
+      <h2 style={{ fontSize: '1.35rem', margin: '0 0 0.75rem' }}>Ruta no encontrada</h2>
+      <p style={{ color: '#94a3b8', maxWidth: '420px', margin: '0 0 1.5rem' }}>
+        La ruta <code>{pathname}</code> no existe en esta aplicación.
+      </p>
+      <button
+        type="button"
+        onClick={() => navigateBoceto('/')}
+        className="btn btn-primary"
+      >
+        Ir al inicio
+      </button>
+    </div>
   );
 }

@@ -94,3 +94,13 @@ Registro cronológico e incremental de las decisiones arquitectónicas, iteracio
 - **Solución:**
   - Se crearon `src/components/boceto/boceto.css` y `src/components/boceto/BocetoViews.jsx` (`BocetoLoginView`, `BocetoCalendarView`, `BocetoTablaView`) aislados de los tokens modernos y de la capa A11y.
   - Se añadió detección de `window.location.pathname` y `popstate` en `src/App.jsx` para las rutas `/boceto-login`, `/boceto-calendario` y `/boceto-tabla`, manteniendo `/` y el resto de rutas intactas con la aplicación final completa.
+
+---
+
+## 🕒 Hito 10: Unificación del Diseño Original de `boceto` y Pantalla 404 para Rutas Inexistentes (2026-12-03)
+
+### 10.1. Fidelidad 100% al Diseño Original y Enrutamiento Estricto
+- **Problema detectado:** Al ingresar a rutas no existentes (o a `/boceto` sin sufijo), la app hacía fallback silencioso al aplicativo principal. Además, se requería conservar exactamente la estética original de la rama `boceto`.
+- **Solución:**
+  - Se restauró el diseño exacto de la rama `boceto` en `boceto.css` y `BocetoViews.jsx` (5 pestañas, estilo original y `/boceto-login` a juego).
+  - En `src/App.jsx` se dejó `/` exclusivamente para el aplicativo funcional, `/boceto`, `/boceto-login`, `/boceto-calendario` y `/boceto-tabla` para las vistas de boceto, y una vista **404 — Ruta no encontrada** para cualquier ruta inexistente.

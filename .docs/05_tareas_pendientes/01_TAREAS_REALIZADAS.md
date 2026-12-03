@@ -33,4 +33,6 @@ Listado simplificado de los módulos y entregables ya completados en el proyecto
 10. **Plan de Implementación #8 — Estructuración de 5 Tablas en Base de Datos y Capa de Endpoints (`apiEndpoints.js`):**
     - Creación de `src/services/apiEndpoints.js` con controladores CRUD para las 5 tablas (`usuarios`, `grupos`, `materias`, `tareas`, `progreso_estudiantes`), archivo `firestore.rules` y documentación del Modelo Entidad-Relación en `.docs/02_idea_general/ARQUITECTURA_BD_Y_ENDPOINTS.md`.
 11. **Plan de Implementación #9 — Rutas Directas de Boceto Inicial en Firebase:**
-    - Creación de `src/components/boceto/boceto.css` y `src/components/boceto/BocetoViews.jsx` con enrutamiento directo por URL en `src/App.jsx` para `/boceto-login`, `/boceto-calendario` y `/boceto-tabla`, sin botones visibles en la aplicación final.
+    - Creación de `src/components/boceto/boceto.css` y `src/components/boceto/BocetoViews.jsx` con enrutamiento directo por URL en `src/App.jsx`.
+12. **Plan de Implementación #10 — Unificación del Diseño Original de `boceto` y Manejo Estricto de 404:**
+    - Restauración exacta de la estética original de la rama `boceto` para `/boceto`, `/boceto-login`, `/boceto-calendario` y `/boceto-tabla`, manteniendo `/` intacto y devolviendo pantalla **404** en cualquier ruta inexistente.
