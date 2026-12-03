@@ -7,7 +7,7 @@
 
 ## 🎯 1. Propósito del Proyecto
 
-Las agendas académicas tradicionales suelen excluir a estudiantes con baja visión, ceguera, daltonismo, dificultades auditivas o limitaciones motrices. **MASHLE (Calendario Estudiantil)** elimina estas barreras integrando:
+Las agendas académicas tradicionales suelen excluir a estudiantes con baja visión, ceguera, daltonismo, dificultades auditivas o limitaciones motrices. **MASHLE (Calendario Academico)** elimina estas barreras integrando:
 
 1. **Asistente Inicial de Calibración Inclusiva (Estilo Consola):** Permite calibrar brillo/contraste mediante símbolos de umbral, elegir entre 4 modos de daltonismo, activar síntesis de voz (`TTS`), sonidos del sistema y alertas visuales flotantes.
 2. **Navegación 100% por Teclado y Lectores de Pantalla:** Soporte completo de `Tab`, desplazamiento por flechas (`←`, `→`, `↑`, `↓`, `Home`, `End`) en la grilla mensual del calendario y en la barra de pestañas (`role="tablist"`), atajos globales (`Alt + N`, `Alt + C`, `Alt + L`, `Alt + M`), `SkipLink`, `FocusTrap` en modales y anuncios dinámicos `aria-live`.
@@ -62,7 +62,7 @@ El portal de acceso (`AuthView`) incluye **7 cuentas preconfiguradas** y un bot�
 
 ---
 
-## 💻 5. Instalación y Ejecución Local
+## 5. Instalación y Ejecución Local
 
 ### Prerrequisitos
 - **Node.js** 18.0 o superior.
